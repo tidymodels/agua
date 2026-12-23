@@ -156,3 +156,20 @@ test_that("mlp specs", {
       translate()
   )
 })
+
+test_that("boost_tree sample_size parameter uses sample_prop for h2o engines", {
+  for (engine in c("h2o", "h2o_gbm")) {
+    spec <- boost_tree(sample_size = tune()) %>%
+      set_engine(engine) %>%
+      set_mode("classification")
+
+    pset <- hardhat::extract_parameter_set_dials(spec)
+    expect_equal(pset$object[[1]], dials::sample_prop())
+
+    grid <- dials::grid_regular(pset, levels = 3)
+    expect_true(all(grid$sample_size >= 0 & grid$sample_size <= 1))
+
+    finalized <- tune::finalize_model(spec, grid[1, ])
+    expect_s3_class(finalized, "boost_tree")
+  }
+})

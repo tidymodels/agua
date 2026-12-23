@@ -586,7 +586,7 @@ add_xgboost_h2o <- function() {
     eng = "h2o",
     parsnip = "sample_size",
     original = "sample_rate",
-    func = list(pkg = "dials", fun = "sample_size"),
+    func = list(pkg = "dials", fun = "sample_prop"),
     has_submodel = FALSE
   )
 
@@ -782,7 +782,7 @@ add_gbm_h2o <- function() {
     eng = "h2o_gbm",
     parsnip = "sample_size",
     original = "sample_rate",
-    func = list(pkg = "dials", fun = "sample_size"),
+    func = list(pkg = "dials", fun = "sample_prop"),
     has_submodel = FALSE
   )
 
